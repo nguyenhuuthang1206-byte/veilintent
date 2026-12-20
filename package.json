@@ -1,0 +1,10 @@
+{
+  "name": "veilintent",
+  "version": "1.0.0",
+  "description": "Confidential cross-chain treasury and payroll desk for BNB Smart Chain powered by NEAR Confidential Intents.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/intents-engine.test.mjs"
+  },
+  "license": "MIT"
+}

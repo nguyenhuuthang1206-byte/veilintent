@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeilIntent — Confidential Intents Treasury &amp; Payroll Desk for BNB Chain</title>
+  <meta name="description" content="Execute confidential cross-chain swaps and policy-bound treasury payouts from BNB Smart Chain using NEAR Confidential Intents, 1Click API, and selective-disclosure receipts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F1E1D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='%23FAF8F4'%3EVI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">VI</span>
+        <div>
+          <div class="brand-name">VeilIntent</div>
+          <div class="brand-sub">BNB Chain &times; NEAR Confidential Intents</div>
+        </div>
+      </div>
+      <div class="telemetry-strip" aria-label="Live network telemetry">
+        <span class="pill"><span class="dot" id="dot-1click"></span>1Click API: <strong id="tel-tokens" class="mono">Loading...</strong></span>
+        <span class="pill"><span class="dot" id="dot-near"></span>intents.near: <strong id="tel-near" class="mono">...</strong></span>
+        <span class="pill"><span class="dot" id="dot-bsc"></span>BSC Mainnet: <strong id="tel-bsc" class="mono">...</strong></span>
+        <a class="pill" href="https://testnet.nearblocks.io/txns/GqrNw8zBLgRmwFbfrRgXe1L3DfQRtcjZtdysLB4MU7ca" target="_blank" rel="noopener">
+          <span class="dot"></span>NEAR Testnet Proof: <strong class="mono">GqrNw8...MU7ca</strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">BNB Privacy Hackathon &middot; NEAR Intents Track</div>
+        <h1>Shielded cross-chain treasury execution for BNB Smart Chain</h1>
+        <p class="hero-lead">
+          VeilIntent routes BNB Chain swaps and multi-recipient DAO payroll through NEAR Confidential Intents
+          (1Click API + TEE private shard), enforcing autonomous spending guardrails and issuing salted SHA-256
+          selective-disclosure receipts without exposing payee graphs on public explorers.
+        </p>
+        <div class="hero-links">
+          <button type="button" class="btn btn-primary" id="btn-jump-quote">Run Live 1Click Quote</button>
+          <button type="button" class="btn" id="btn-jump-batch">Inspect Payroll Guardrails</button>
+          <a href="https://testnet.nearblocks.io/address/veilintent-bnb.testnet" target="_blank" rel="noopener">veilintent-bnb.testnet</a>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Live 1Click Assets</span>
+          <div class="kpi-value" id="kpi-total-assets">--</div>
+          <span class="kpi-meta" id="kpi-bsc-assets">1Click /v0/tokens</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">MEV &amp; Linkage Reduction</span>
+          <div class="kpi-value" id="kpi-reduction">65%</div>
+          <span class="kpi-meta">Public vs. Confidential TEE</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Testnet Account Balance</span>
+          <div class="kpi-value" id="kpi-testnet-bal">10.00 NEAR</div>
+          <span class="kpi-meta">Block #282,968,082</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Receipt Verification</span>
+          <div class="kpi-value">SHA-256</div>
+          <span class="kpi-meta">Solidity + WebCrypto</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="VeilIntent Workspace">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="quote">1. Quote &amp; Privacy Comparator</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="batch">2. Confidential Payroll &amp; Policy</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="receipts">3. Signed Intent &amp; Receipt Verifier</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="arch">4. Architecture &amp; On-Chain Proof</button>
+    </nav>
+
+    <!-- TAB 1: QUOTE & PRIVACY COMPARATOR -->
+    <section class="tab-panel active" id="panel-quote" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live 1Click Quote Builder</h2>
+              <div class="muted">Calls https://1click.chaindefuser.com/v0/quote directly from the browser.</div>
+            </div>
+            <span class="badge badge-pass" id="quote-rail-badge">CONFIDENTIAL BASIC</span>
+          </div>
+          <form id="quote-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="origin-asset">Origin Asset (BSC)</label>
+                <select id="origin-asset" class="mono"></select>
+              </div>
+              <div class="field">
+                <label for="dest-asset">Destination Asset (Cross-Chain)</label>
+                <select id="dest-asset" class="mono"></select>
+              </div>
+              <div class="field">
+                <label for="quote-amount">Amount (Origin Units)</label>
+                <input id="quote-amount" type="text" class="mono" value="100" required>
+              </div>
+              <div class="field">
+                <label for="quote-slippage">Slippage Tolerance (bps)</label>
+                <input id="quote-slippage" type="number" class="mono" value="100" min="1" max="5000" required>
+              </div>
+              <div class="field">
+                <label for="quote-conf">Confidentiality Tier</label>
+                <select id="quote-conf">
+                  <option value="basic" selected>Basic (TEE Private Shard)</option>
+                  <option value="advanced">Advanced (Full Shielded Rail)</option>
+                  <option value="none">None (Public Rail Comparison)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quote-recipient">Recipient Address</label>
+                <input id="quote-recipient" type="text" class="mono" value="0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064" required>
+              </div>
+              <div class="field full">
+                <label class="checkbox-row">
+                  <input id="quote-embedded" type="checkbox">
+                  <span>Use embedded CONFIDENTIAL_INTENTS balance (removes public chain deposit/payout link)</span>
+                </label>
+              </div>
+              <div class="field full">
+                <label for="partner-jwt">Optional NEAR Intents Partner JWT (kept in memory only, enables live authenticated confidential quote)</label>
+                <input id="partner-jwt" type="password" class="mono" placeholder="Leave blank to compare live public dry quote + confidential auth guard">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="btn-fetch-quote">Fetch Live Quote &amp; Audit</button>
+              <button type="button" class="btn" id="btn-copy-payload">Copy Confidential JSON</button>
+            </div>
+          </form>
+          <div id="quote-status-box" class="notice" style="display:none;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live Solver Result &amp; Privacy Leak Audit</h2>
+              <div class="muted">Side-by-side comparison of public bridge exposure vs. NEAR Confidential Intents.</div>
+            </div>
+            <span class="badge badge-pass" id="audit-badge">SHIELDED</span>
+          </div>
+
+          <div class="meter-row">
+            <div class="meter-box">
+              <div class="kpi-label">Public Rail Exposure</div>
+              <div class="meter-val" id="m-pub-score">74 / 100</div>
+              <div class="bar-track"><div class="bar-fill" id="bar-pub" style="width:74%"></div></div>
+            </div>
+            <div class="meter-box">
+              <div class="kpi-label">Selected Rail Exposure</div>
+              <div class="meter-val" id="m-conf-score">28 / 100</div>
+              <div class="bar-track"><div class="bar-fill pass" id="bar-conf" style="width:28%"></div></div>
+            </div>
+            <div class="meter-box">
+              <div class="kpi-label">Live 1Click Output</div>
+              <div class="meter-val" id="m-quote-out">--</div>
+              <div class="muted mono" id="m-quote-eta">Click Fetch Quote</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Leakage Vector</th>
+                  <th>Public Cross-Chain Rail</th>
+                  <th>NEAR Confidential Intents</th>
+                </tr>
+              </thead>
+              <tbody id="leak-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONFIDENTIAL PAYROLL & POLICY ENGINE -->
+    <section class="tab-panel" id="panel-batch" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>AI Agent &amp; Treasury Policy Guardrails</h2>
+              <div class="muted">Deterministic limits enforced before any Confidential Intent payload is generated.</div>
+            </div>
+            <span class="badge badge-pass" id="policy-status-badge">PASS</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pol-max-leg">Max Per-Leg Cap (USD)</label>
+              <input id="pol-max-leg" type="number" class="mono" value="5000" min="100">
+            </div>
+            <div class="field">
+              <label for="pol-max-batch">Max Batch Total (USD)</label>
+              <input id="pol-max-batch" type="number" class="mono" value="15000" min="100">
+            </div>
+            <div class="field">
+              <label for="pol-max-slip">Max Slippage Ceiling (bps)</label>
+              <input id="pol-max-slip" type="number" class="mono" value="100" min="1" max="5000">
+            </div>
+            <div class="field">
+              <label for="pol-conf-tier">Required Confidentiality</label>
+              <select id="pol-conf-tier">
+                <option value="basic" selected>Basic (TEE Private Shard)</option>
+                <option value="advanced">Advanced (Shielded)</option>
+                <option value="none">None (Triggers Policy Block)</option>
+              </select>
+            </div>
+          </div>
+          <div id="policy-violations-box" class="notice pass">
+            All 3 legs satisfy treasury guardrails ($7,450.00 / $15,000.00 cap, Confidential TEE active).
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-seal-batch">Generate Salted Merkle Receipts</button>
+            <button type="button" class="btn" id="btn-test-violation">Simulate Cap Breach ($8,500)</button>
+            <button type="button" class="btn" id="btn-reset-batch">Reset Sample Batch</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Multi-Chain Payroll Batch (Origin: BSC)</h2>
+              <div class="muted">Edit USD amounts inline to test policy enforcement and live Merkle root recomputation.</div>
+            </div>
+            <span class="mono" id="batch-total-display">Total: $7,450.00</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Leg</th>
+                  <th>Role &amp; Route</th>
+                  <th>Recipient</th>
+                  <th class="num">Amount (USD)</th>
+                  <th>Policy</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table-body"></tbody>
+            </table>
+          </div>
+          <div class="notice" id="batch-merkle-box" style="margin-top:16px;">
+            <strong>Batch Merkle Root (SHA-256):</strong> <span class="mono" id="batch-merkle-root">Computing...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIGNED INTENT & SELECTIVE-DISCLOSURE RECEIPT VERIFIER -->
+    <section class="tab-panel" id="panel-receipts" role="tabpanel">
+      <div class="grid-equal">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>1Click Confidential Request &amp; NEP-413 Envelope</h2>
+              <div class="muted">Ready-to-sign payload for intents.near and 1Click /v0/quote.</div>
+            </div>
+            <span class="badge badge-pass">NEP-413</span>
+          </div>
+          <h3>1Click /v0/quote Confidential Payload</h3>
+          <pre class="code-box" id="code-1click-payload"></pre>
+          <h3 style="margin-top:16px;">NEP-413 token_diff Intent Envelope</h3>
+          <pre class="code-box" id="code-nep413-payload"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Selective-Disclosure Receipt Verifier</h2>
+              <div class="muted">Prove a single payroll leg to an auditor without revealing sibling recipients or totals.</div>
+            </div>
+            <span class="badge badge-pass" id="verify-badge">VERIFIED</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ver-leg-select">Select Disclosed Leg</label>
+              <select id="ver-leg-select"></select>
+            </div>
+            <div class="field">
+              <label for="ver-amount">Disclosed Amount (USD) — edit to test tamper detection</label>
+              <input id="ver-amount" type="number" class="mono" step="1">
+            </div>
+            <div class="field full">
+              <label for="ver-recipient">Disclosed Recipient</label>
+              <input id="ver-recipient" type="text" class="mono">
+            </div>
+            <div class="field full">
+              <label for="ver-salt">Per-Leg Random Salt</label>
+              <input id="ver-salt" type="text" class="mono" readonly>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-verify-receipt">Verify Commitment Against Anchor</button>
+          </div>
+          <div id="verify-result-box" class="notice pass" style="margin-top:14px;">
+            Commitment matches anchored leaf hash.
+          </div>
+          <div class="muted mono" style="margin-top:10px; word-break:break-all;">
+            <div>Expected: <span id="ver-expected">--</span></div>
+            <div>Computed: <span id="ver-computed">--</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHITECTURE & ON-CHAIN PROOF -->
+    <section class="tab-panel" id="panel-arch" role="tabpanel">
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-header">
+          <div>
+            <h2>Confidential Cross-Chain Execution Architecture</h2>
+            <div class="muted">Left-to-right data flow from BNB Smart Chain treasury to unlinked destination settlement.</div>
+          </div>
+          <span class="badge badge-pass">ZERO OVERLAP</span>
+        </div>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1120 220" width="100%" height="220" role="img" aria-label="VeilIntent confidential cross-chain architecture diagram">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B665E" />
+              </marker>
+            </defs>
+            <!-- Node 1 -->
+            <rect x="16" y="36" width="210" height="148" rx="10" fill="#FAF8F4" stroke="#D8D4CC" stroke-width="1.5"/>
+            <text x="32" y="64" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#B5562F">1. ORIGIN (BNB CHAIN)</text>
+            <text x="32" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#1F1E1D">Treasury / AI Agent</text>
+            <text x="32" y="114" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Policy Guardrails Check</text>
+            <text x="32" y="134" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">BSC USDT / USDC / BNB</text>
+            <text x="32" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#2A7349">PASS: Caps + Slippage</text>
+
+            <line x1="226" y1="110" x2="294" y2="110" stroke="#6B665E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="234" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B665E">1Click API</text>
+
+            <!-- Node 2 -->
+            <rect x="298" y="36" width="236" height="148" rx="10" fill="#FAF8F4" stroke="#B5562F" stroke-width="1.5"/>
+            <text x="314" y="64" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#B5562F">2. NEAR PRIVATE SHARD</text>
+            <text x="314" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#1F1E1D">Confidential Intents TEE</text>
+            <text x="314" y="114" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Shielded solver auction</text>
+            <text x="314" y="134" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Zero public mempool MEV</text>
+            <text x="314" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#1F1E1D">confidentiality: basic|adv</text>
+
+            <line x1="534" y1="110" x2="602" y2="110" stroke="#6B665E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <text x="542" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B665E">Unshield</text>
+
+            <!-- Node 3 -->
+            <rect x="606" y="36" width="220" height="148" rx="10" fill="#FAF8F4" stroke="#D8D4CC" stroke-width="1.5"/>
+            <text x="622" y="64" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#2A7349">3. DESTINATION CHAINS</text>
+            <text x="622" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#1F1E1D">Unlinked Payouts</text>
+            <text x="622" y="114" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">NEAR / SOL / ETH / BSC</text>
+            <text x="622" y="134" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Breaks EOA cluster graph</text>
+            <text x="622" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#6B665E">Status via /v0/status</text>
+
+            <line x1="826" y1="110" x2="884" y2="110" stroke="#6B665E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <!-- Node 4 -->
+            <rect x="888" y="36" width="216" height="148" rx="10" fill="#ECE9E2" stroke="#D8D4CC" stroke-width="1.5"/>
+            <text x="904" y="64" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1F1E1D">4. AUDIT PROOF</text>
+            <text x="904" y="90" font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#1F1E1D">Receipt Registry</text>
+            <text x="904" y="114" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Salted SHA-256 Merkle Root</text>
+            <text x="904" y="134" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#6B665E">Selective leg disclosure</text>
+            <text x="904" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#2A7349">ReceiptRegistry.sol</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Verifiable On-Chain &amp; Live API Proof</h2>
+            <div class="muted">Every endpoint and transaction hash below can be verified independently right now.</div>
+          </div>
+          <span class="badge badge-pass">VERIFIED LIVE</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Artifact / Endpoint</th>
+                <th>Network</th>
+                <th>Verifiable Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NEAR Testnet Account &amp; Funding Tx</td>
+                <td class="mono">NEAR Testnet</td>
+                <td class="mono"><a href="https://testnet.nearblocks.io/txns/GqrNw8zBLgRmwFbfrRgXe1L3DfQRtcjZtdysLB4MU7ca" target="_blank" rel="noopener">GqrNw8zBLgRmwFbfrRgXe1L3DfQRtcjZtdysLB4MU7ca</a> (Block #282,968,082)</td>
+              </tr>
+              <tr>
+                <td>NEAR Intents Verifier Contract</td>
+                <td class="mono">NEAR Mainnet</td>
+                <td class="mono"><a href="https://nearblocks.io/address/intents.near" target="_blank" rel="noopener">intents.near</a> (Live RPC code_hash queried on load)</td>
+              </tr>
+              <tr>
+                <td>NEAR Intents 1Click Swap API</td>
+                <td class="mono">Production API</td>
+                <td class="mono"><a href="https://1click.chaindefuser.com/v0/tokens" target="_blank" rel="noopener">https://1click.chaindefuser.com/v0/tokens</a> &amp; <code>POST /v0/quote</code></td>
+              </tr>
+              <tr>
+                <td>Solidity Selective-Disclosure Registry</td>
+                <td class="mono">BSC (Solidity 0.8.24)</td>
+                <td class="mono">contracts/VeilIntentReceiptRegistry.sol (commitBatch + verifySelectiveDisclosure)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>VeilIntent &middot; Open-source MIT &middot; Built for BNB Chain Privacy Hackathon (NEAR Intents — Confidential Intents Track)</div>
+      <div class="mono">Zero private keys stored &middot; Client-side WebCrypto + Live 1Click API</div>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
