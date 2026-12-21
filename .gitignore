@@ -1,4 +1,8 @@
 veilintent-pitch-1080p.mp4
+veilintent-logo.png
 manifest_kiem_ho_so.json
+artifacts/
+.env
+.env.*
 *.log
 node_modules/

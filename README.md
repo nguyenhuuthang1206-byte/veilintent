@@ -52,7 +52,17 @@ npx serve .
 # or: python -m http.server 8080
 ```
 
-## Security & Privacy Notes
+## Security, Threat Model & Real vs. Simulated Scope
+
+See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for exposure vectors, anti-downgrade tier enforcement, duplicate-recipient split evasion protection, and TEE trust assumptions.
+
+| Component | Status | Verification |
+| --- | --- | --- |
+| NEAR Intents `1Click /v0/tokens` & `/v0/quote` | **Live API** (public quotes live; confidential quotes support in-memory Partner JWT) | `tests/intents-engine.test.mjs` |
+| NEAR Testnet account & funding tx (`veilintent-bnb.testnet`) | **Live On-Chain** | Block `#282,968,082` |
+| Policy guardrails, NEP-413 envelope & salted Merkle receipts | **Real** | `core/intents-engine.mjs` |
+| `VeilIntentReceiptRegistry.sol` (Keccak-256 + SHA-256 selective disclosure) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/registryContract.test.mjs` |
+| BSC Testnet (`chainId 97`) registry deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB`) | `npm run deploy:testnet` & `npm run e2e:testnet` |
 
 - No private keys, seed phrases, or JWTs are ever stored in `localStorage`, cookies, or source control.
 - An optional Partner JWT entered in the UI stays strictly in memory for the active browser tab.
