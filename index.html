@@ -25,6 +25,9 @@
         <span class="pill"><span class="dot" id="dot-1click"></span>1Click API: <strong id="tel-tokens" class="mono">Loading...</strong></span>
         <span class="pill"><span class="dot" id="dot-near"></span>intents.near: <strong id="tel-near" class="mono">...</strong></span>
         <span class="pill"><span class="dot" id="dot-bsc"></span>BSC Mainnet: <strong id="tel-bsc" class="mono">...</strong></span>
+        <a class="pill" href="https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A" target="_blank" rel="noopener">
+          <span class="dot"></span>BSC Testnet Registry: <strong class="mono">0x9694...bc3A</strong>
+        </a>
         <a class="pill" href="https://testnet.nearblocks.io/txns/GqrNw8zBLgRmwFbfrRgXe1L3DfQRtcjZtdysLB4MU7ca" target="_blank" rel="noopener">
           <span class="dot"></span>NEAR Testnet Proof: <strong class="mono">GqrNw8...MU7ca</strong>
         </a>
@@ -45,6 +48,7 @@
         <div class="hero-links">
           <button type="button" class="btn btn-primary" id="btn-jump-quote">Run Live 1Click Quote</button>
           <button type="button" class="btn" id="btn-jump-batch">Inspect Payroll Guardrails</button>
+          <a href="https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A" target="_blank" rel="noopener">BSC Testnet Registry</a>
           <a href="https://testnet.nearblocks.io/address/veilintent-bnb.testnet" target="_blank" rel="noopener">veilintent-bnb.testnet</a>
         </div>
       </div>
@@ -406,9 +410,14 @@
                 <td class="mono"><a href="https://1click.chaindefuser.com/v0/tokens" target="_blank" rel="noopener">https://1click.chaindefuser.com/v0/tokens</a> &amp; <code>POST /v0/quote</code></td>
               </tr>
               <tr>
-                <td>Solidity Selective-Disclosure Registry</td>
-                <td class="mono">BSC (Solidity 0.8.24)</td>
-                <td class="mono">contracts/VeilIntentReceiptRegistry.sol (commitBatch + verifySelectiveDisclosure)</td>
+                <td>VeilIntentReceiptRegistry (Verified)</td>
+                <td class="mono">BSC Testnet (97)</td>
+                <td class="mono"><a href="https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A" target="_blank" rel="noopener">0x9694921Fee48b01264491363c59f66Df2F06bc3A</a> (<a href="https://testnet.bscscan.com/tx/0xbd4cd07d67278a0faffae4dcc4f1ead5adc927bcfa9ebc78231db533ca09b1db" target="_blank" rel="noopener">Deploy Tx</a>, Block #149,879,217, <a href="https://repo.sourcify.dev/97/0x9694921Fee48b01264491363c59f66Df2F06bc3A" target="_blank" rel="noopener">Sourcify Exact Match</a>)</td>
+              </tr>
+              <tr>
+                <td>E2E Confidential Batch Commit &amp; Revoke</td>
+                <td class="mono">BSC Testnet (97)</td>
+                <td class="mono"><a href="https://testnet.bscscan.com/tx/0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a" target="_blank" rel="noopener">Commit Tx</a> (Block #149,879,229) &middot; <a href="https://testnet.bscscan.com/tx/0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef" target="_blank" rel="noopener">Revoke Tx</a> (3 negative guards passed)</td>
               </tr>
             </tbody>
           </table>

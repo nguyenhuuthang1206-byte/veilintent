@@ -19,7 +19,15 @@ export const ONCHAIN_PROOF = {
   nearTestnetExplorerTx: "https://testnet.nearblocks.io/txns/GqrNw8zBLgRmwFbfrRgXe1L3DfQRtcjZtdysLB4MU7ca",
   nearTestnetExplorerAccount: "https://testnet.nearblocks.io/address/veilintent-bnb.testnet",
   nearMainnetIntentsContract: "intents.near",
-  bscEvmReferenceAddress: "0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064"
+  bscEvmReferenceAddress: "0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064",
+  bscTestnetChainId: 97,
+  bscTestnetRegistry: "0x9694921Fee48b01264491363c59f66Df2F06bc3A",
+  bscTestnetDeployTx: "0xbd4cd07d67278a0faffae4dcc4f1ead5adc927bcfa9ebc78231db533ca09b1db",
+  bscTestnetDeployBlock: 149879217,
+  bscTestnetCommitTx: "0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a",
+  bscTestnetRevokeTx: "0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef",
+  bscTestnetExplorerAddress: "https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A",
+  sourcifyUrl: "https://repo.sourcify.dev/97/0x9694921Fee48b01264491363c59f66Df2F06bc3A"
 };
 
 export const DEFAULT_POLICY = {

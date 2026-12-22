@@ -29,7 +29,8 @@ VeilIntent addresses all three by combining NEAR Confidential Intents (`confiden
 | NEAR Intents Verifier Contract | NEAR Mainnet | [`intents.near`](https://nearblocks.io/address/intents.near) queried live via `https://free.rpc.fastnear.com` |
 | NEAR Intents 1Click API | Production | `GET https://1click.chaindefuser.com/v0/tokens` and `POST https://1click.chaindefuser.com/v0/quote` |
 | BSC Mainnet RPC Telemetry | BNB Smart Chain | `eth_blockNumber` queried live via `https://bsc-dataseed.bnbchain.org` |
-| Selective-Disclosure Registry | BSC (Solidity 0.8.24) | `contracts/VeilIntentReceiptRegistry.sol` |
+| Selective-Disclosure Registry (Verified) | BSC Testnet (`chainId 97`) | [`0x9694921Fee48b01264491363c59f66Df2F06bc3A`](https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A) ([Deploy Tx](https://testnet.bscscan.com/tx/0xbd4cd07d67278a0faffae4dcc4f1ead5adc927bcfa9ebc78231db533ca09b1db), Block `#149,879,217`, [Sourcify Exact Match](https://repo.sourcify.dev/97/0x9694921Fee48b01264491363c59f66Df2F06bc3A)) |
+| E2E Confidential Batch Commit & Revoke | BSC Testnet (`chainId 97`) | [Commit Tx](https://testnet.bscscan.com/tx/0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a) (Block `#149,879,229`) &middot; [Revoke Tx](https://testnet.bscscan.com/tx/0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef) (negative checks: public tier rejected, tampered leaf rejected, post-revoke rejected) |
 
 ## Repository Layout
 
@@ -61,8 +62,8 @@ See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for exposure vectors, anti-down
 | NEAR Intents `1Click /v0/tokens` & `/v0/quote` | **Live API** (public quotes live; confidential quotes support in-memory Partner JWT) | `tests/intents-engine.test.mjs` |
 | NEAR Testnet account & funding tx (`veilintent-bnb.testnet`) | **Live On-Chain** | Block `#282,968,082` |
 | Policy guardrails, NEP-413 envelope & salted Merkle receipts | **Real** | `core/intents-engine.mjs` |
-| `VeilIntentReceiptRegistry.sol` (Keccak-256 + SHA-256 selective disclosure) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/registryContract.test.mjs` |
-| BSC Testnet (`chainId 97`) registry deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB`) | `npm run deploy:testnet` & `npm run e2e:testnet` |
+| `VeilIntentReceiptRegistry.sol` (Keccak-256 + SHA-256 selective disclosure) | **Live & Verified on BSC Testnet** (`solc 0.8.24`, `exact_match` on Sourcify) | [`0x9694921F...06bc3A`](https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A), [`deployments/bsc-testnet.json`](deployments/bsc-testnet.json) |
+| BSC Testnet (`chainId 97`) E2E flow (`commitBatch`, selective disclosure, `revokeBatch`, 3 negative checks) | **Live On-Chain** | [Commit Tx](https://testnet.bscscan.com/tx/0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a), [Revoke Tx](https://testnet.bscscan.com/tx/0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef) |
 
 - No private keys, seed phrases, or JWTs are ever stored in `localStorage`, cookies, or source control.
 - An optional Partner JWT entered in the UI stays strictly in memory for the active browser tab.

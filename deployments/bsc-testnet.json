@@ -1,0 +1,35 @@
+{
+  "network": "bsc-testnet",
+  "chainId": 97,
+  "rpc": "https://bsc-testnet-rpc.publicnode.com",
+  "contractName": "VeilIntentReceiptRegistry",
+  "address": "0x9694921Fee48b01264491363c59f66Df2F06bc3A",
+  "deployer": "0xE651f9C2B533b4ab9024BC0019CC667e9e25278f",
+  "txHash": "0xbd4cd07d67278a0faffae4dcc4f1ead5adc927bcfa9ebc78231db533ca09b1db",
+  "blockNumber": 149879217,
+  "gasUsed": "606789",
+  "bscscanAddress": "https://testnet.bscscan.com/address/0x9694921Fee48b01264491363c59f66Df2F06bc3A",
+  "bscscanTx": "https://testnet.bscscan.com/tx/0xbd4cd07d67278a0faffae4dcc4f1ead5adc927bcfa9ebc78231db533ca09b1db",
+  "deployedAt": "2026-12-22T02:20:08.993Z",
+  "verification": {
+    "sourcify": "exact_match",
+    "matchId": "62922315",
+    "sourcifyUrl": "https://repo.sourcify.dev/97/0x9694921Fee48b01264491363c59f66Df2F06bc3A",
+    "verifiedAt": "2026-12-22T02:20:57Z",
+    "bscscanVerifyGuid": "kqkg8c2vh8gudxwlgnjlld7wfvcv1b7vtpxk5rygsrcqgfzcy1"
+  },
+  "e2e": {
+    "batchId": "0x588396f17ccd896273cf536a62f35d60711fc4261ec6dc3fab406aba3c6f043c",
+    "commitTx": "0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a",
+    "commitBlock": 149879229,
+    "bscscanCommitTx": "https://testnet.bscscan.com/tx/0xd4fecbfbef10381f367d5167d84c303635609ce2cf468b11288bf6129cbebf8a",
+    "revokeTx": "0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef",
+    "bscscanRevokeTx": "https://testnet.bscscan.com/tx/0xf2a0942fca07aeacde22a08457d7093d6c99bcc6c5c3da628281146768fbb8ef",
+    "checks": {
+      "rejectedPublicTier": true,
+      "verifiedLegA": true,
+      "rejectedTampered": true,
+      "rejectedAfterRevoke": true
+    }
+  }
+}
