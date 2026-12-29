@@ -1,5 +1,6 @@
 # VeilIntent
-- **Demo Video (1080p):** https://youtu.be/r-vBTjWgO7M
+- **Live Demo:** https://nguyenhuuthang1206-byte.github.io/veilintent/
+- **Demo Video (1080p, narrated walkthrough):** [`veilintent-pitch-1080p.mp4`](veilintent-pitch-1080p.mp4) (85s, 1080p live 1Click API + payroll guardrails + on-chain proof walkthrough with local Kokoro TTS narration) · YouTube mirror: https://youtu.be/r-vBTjWgO7M
 - **HackQuest Submission:** https://www.hackquest.io/projects/VeilIntent
 
 Confidential cross-chain treasury and payroll desk for BNB Smart Chain, built on NEAR Confidential Intents (`1Click API` + TEE private shard) with deterministic policy guardrails and salted SHA-256 selective-disclosure receipts.
